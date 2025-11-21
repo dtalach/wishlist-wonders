@@ -10,10 +10,28 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { haptics } from "@/lib/haptics";
+import { useToast } from "@/hooks/use-toast";
 
 export const BottomNav = () => {
   const location = useLocation();
+  const { toast } = useToast();
   const [showQuickAdd, setShowQuickAdd] = useState(false);
+
+  const handleFabClick = () => {
+    haptics.medium();
+    setShowQuickAdd(true);
+  };
+
+  const handleQuickAction = (actionLabel: string) => {
+    haptics.light();
+    setShowQuickAdd(false);
+    
+    toast({
+      title: `${actionLabel} selected`,
+      description: "This feature will be available soon!",
+    });
+  };
 
   const navItems = [
     { to: "/", icon: Home, label: "Discover" },
@@ -94,7 +112,7 @@ export const BottomNav = () => {
 
           {/* Floating Action Button */}
           <button
-            onClick={() => setShowQuickAdd(true)}
+            onClick={handleFabClick}
             className="absolute left-1/2 -translate-x-1/2 -top-6 h-14 w-14 rounded-full bg-gradient-to-br from-primary to-primary/80 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center group"
           >
             <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
@@ -154,11 +172,8 @@ export const BottomNav = () => {
               <Button
                 key={action.label}
                 variant="outline"
-                className={`h-auto flex-col gap-3 p-4 ${action.bgColor} border-border/50 hover:border-border transition-all duration-300`}
-                onClick={() => {
-                  setShowQuickAdd(false);
-                  // Handle action here
-                }}
+                className={`h-auto flex-col gap-3 p-4 ${action.bgColor} border-border/50 hover:border-border transition-all duration-300 hover:scale-[1.02] active:scale-95`}
+                onClick={() => handleQuickAction(action.label)}
               >
                 <div className={`h-12 w-12 rounded-full ${action.bgColor} flex items-center justify-center transition-transform duration-300 group-hover:scale-110`}>
                   <action.icon className={`h-6 w-6 ${action.color}`} />
