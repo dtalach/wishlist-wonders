@@ -11,7 +11,6 @@ import product3 from "@/assets/product-3.jpg";
 import product4 from "@/assets/product-4.jpg";
 import product5 from "@/assets/product-5.jpg";
 import product6 from "@/assets/product-6.jpg";
-
 interface Product {
   id: string;
   image: string;
@@ -21,120 +20,97 @@ interface Product {
   description?: string;
   isWishlisted: boolean;
 }
-
 const Index = () => {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [products, setProducts] = useState<Product[]>([
-    {
-      id: "1",
-      image: product1,
-      title: "Premium Wireless Headphones",
-      price: "$299.99",
-      store: "AudioTech",
-      description: "Experience crystal-clear sound with active noise cancellation. Perfect for music lovers and professionals.",
-      isWishlisted: false,
-    },
-    {
-      id: "2",
-      image: product2,
-      title: "Luxury Watch",
-      price: "$599.99",
-      store: "TimeKeeper",
-      description: "Elegant timepiece with automatic movement and sapphire crystal. A timeless accessory.",
-      isWishlisted: false,
-    },
-    {
-      id: "3",
-      image: product3,
-      title: "Designer Handbag",
-      price: "$450.00",
-      store: "Fashion House",
-      description: "Genuine leather handbag with multiple compartments. Combines style with functionality.",
-      isWishlisted: false,
-    },
-    {
-      id: "4",
-      image: product4,
-      title: "Performance Running Shoes",
-      price: "$159.99",
-      store: "SportZone",
-      description: "Lightweight and responsive running shoes with superior cushioning. Built for speed.",
-      isWishlisted: false,
-    },
-    {
-      id: "5",
-      image: product5,
-      title: "Smart Coffee Maker",
-      price: "$179.99",
-      store: "HomeEssentials",
-      description: "Programmable coffee maker with app control. Wake up to fresh coffee every morning.",
-      isWishlisted: false,
-    },
-    {
-      id: "6",
-      image: product6,
-      title: "Bestseller Book Collection",
-      price: "$89.99",
-      store: "BookNest",
-      description: "Curated collection of award-winning novels. Perfect for book enthusiasts.",
-      isWishlisted: false,
-    },
-  ]);
-
+  const [products, setProducts] = useState<Product[]>([{
+    id: "1",
+    image: product1,
+    title: "Premium Wireless Headphones",
+    price: "$299.99",
+    store: "AudioTech",
+    description: "Experience crystal-clear sound with active noise cancellation. Perfect for music lovers and professionals.",
+    isWishlisted: false
+  }, {
+    id: "2",
+    image: product2,
+    title: "Luxury Watch",
+    price: "$599.99",
+    store: "TimeKeeper",
+    description: "Elegant timepiece with automatic movement and sapphire crystal. A timeless accessory.",
+    isWishlisted: false
+  }, {
+    id: "3",
+    image: product3,
+    title: "Designer Handbag",
+    price: "$450.00",
+    store: "Fashion House",
+    description: "Genuine leather handbag with multiple compartments. Combines style with functionality.",
+    isWishlisted: false
+  }, {
+    id: "4",
+    image: product4,
+    title: "Performance Running Shoes",
+    price: "$159.99",
+    store: "SportZone",
+    description: "Lightweight and responsive running shoes with superior cushioning. Built for speed.",
+    isWishlisted: false
+  }, {
+    id: "5",
+    image: product5,
+    title: "Smart Coffee Maker",
+    price: "$179.99",
+    store: "HomeEssentials",
+    description: "Programmable coffee maker with app control. Wake up to fresh coffee every morning.",
+    isWishlisted: false
+  }, {
+    id: "6",
+    image: product6,
+    title: "Bestseller Book Collection",
+    price: "$89.99",
+    store: "BookNest",
+    description: "Curated collection of award-winning novels. Perfect for book enthusiasts.",
+    isWishlisted: false
+  }]);
   const handleToggleWishlist = (id: string) => {
-    setProducts(
-      products.map((p) =>
-        p.id === id ? { ...p, isWishlisted: !p.isWishlisted } : p
-      )
-    );
-
-    const product = products.find((p) => p.id === id);
+    setProducts(products.map(p => p.id === id ? {
+      ...p,
+      isWishlisted: !p.isWishlisted
+    } : p));
+    const product = products.find(p => p.id === id);
     if (product) {
       toast({
         title: product.isWishlisted ? "Removed from wishlist" : "Added to wishlist",
-        description: product.isWishlisted
-          ? `${product.title} has been removed`
-          : `${product.title} has been added to your wishlist`,
+        description: product.isWishlisted ? `${product.title} has been removed` : `${product.title} has been added to your wishlist`
       });
     }
-
     if (selectedProduct?.id === id) {
       setSelectedProduct({
         ...selectedProduct,
-        isWishlisted: !selectedProduct.isWishlisted,
+        isWishlisted: !selectedProduct.isWishlisted
       });
     }
   };
-
   const handleCameraClick = () => {
     toast({
       title: "Camera feature",
-      description: "Take a photo to search for products",
+      description: "Take a photo to search for products"
     });
   };
-
   const handleBarcodeClick = () => {
     toast({
       title: "Barcode scanner",
-      description: "Scan a barcode to find products",
+      description: "Scan a barcode to find products"
     });
   };
-
-  const filteredProducts = products.filter((product) =>
-    product.title.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  return (
-    <div className="min-h-screen bg-background pb-20">
+  const filteredProducts = products.filter(product => product.title.toLowerCase().includes(searchQuery.toLowerCase()));
+  return <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
         <div className="relative h-48 overflow-hidden">
-          <img
-            src={heroWishlist}
-            alt="Wishlist and gifts"
-            className="w-full h-full object-cover"
-          />
+          <img src={heroWishlist} alt="Wishlist and gifts" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
           
           {/* Profile Avatar - Top Right */}
@@ -144,7 +120,7 @@ const Index = () => {
           
           <div className="absolute bottom-4 left-4 right-4">
             <h1 className="text-3xl font-bold text-foreground mb-1">
-              Wishly
+              MeLikee
             </h1>
             <p className="text-sm text-muted-foreground">
               Discover and save your perfect gifts
@@ -153,48 +129,27 @@ const Index = () => {
         </div>
 
         <div className="p-4 space-y-6">
-          <SearchBar
-            value={searchQuery}
-            onChange={setSearchQuery}
-            onCameraClick={handleCameraClick}
-            onBarcodeClick={handleBarcodeClick}
-          />
+          <SearchBar value={searchQuery} onChange={setSearchQuery} onCameraClick={handleCameraClick} onBarcodeClick={handleBarcodeClick} />
 
           <div>
             <h2 className="text-lg font-semibold mb-3">
               {searchQuery ? "Search Results" : "Discover"}
             </h2>
             <div className="grid grid-cols-2 gap-4">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  {...product}
-                  onToggleWishlist={handleToggleWishlist}
-                  onClick={() => setSelectedProduct(product)}
-                />
-              ))}
+              {filteredProducts.map(product => <ProductCard key={product.id} {...product} onToggleWishlist={handleToggleWishlist} onClick={() => setSelectedProduct(product)} />)}
             </div>
 
-            {filteredProducts.length === 0 && (
-              <div className="text-center py-12">
+            {filteredProducts.length === 0 && <div className="text-center py-12">
                 <p className="text-muted-foreground">No products found</p>
                 <p className="text-sm text-muted-foreground mt-1">
                   Try a different search term
                 </p>
-              </div>
-            )}
+              </div>}
           </div>
         </div>
       </div>
 
-      <ProductDetail
-        open={!!selectedProduct}
-        onOpenChange={(open) => !open && setSelectedProduct(null)}
-        product={selectedProduct}
-        onToggleWishlist={handleToggleWishlist}
-      />
-    </div>
-  );
+      <ProductDetail open={!!selectedProduct} onOpenChange={open => !open && setSelectedProduct(null)} product={selectedProduct} onToggleWishlist={handleToggleWishlist} />
+    </div>;
 };
-
 export default Index;
