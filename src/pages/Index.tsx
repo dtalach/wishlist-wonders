@@ -6,6 +6,7 @@ import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { VoiceRecordingModal } from "@/components/VoiceRecordingModal";
 import { useToast } from "@/hooks/use-toast";
 import heroWishlist from "@/assets/hero-wishlist.jpg";
+import melikeeLogo from "@/assets/melikee-logo.png";
 import product1 from "@/assets/product-1.jpg";
 import product2 from "@/assets/product-2.jpg";
 import product3 from "@/assets/product-3.jpg";
@@ -132,9 +133,16 @@ const Index = () => {
           </div>
           
           <div className="absolute bottom-4 left-4 right-4">
-            <h1 className="text-3xl font-bold text-foreground mb-1">
-              MeLikee
-            </h1>
+            <div className="flex items-center gap-3 mb-1">
+              <img 
+                src={melikeeLogo} 
+                alt="MeLikee logo" 
+                className="h-10 w-10 animate-fade-in"
+              />
+              <h1 className="text-3xl font-bold text-foreground">
+                MeLikee
+              </h1>
+            </div>
             <p className="text-sm text-muted-foreground">
               Discover and save your perfect gifts
             </p>
