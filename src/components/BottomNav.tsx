@@ -72,88 +72,108 @@ export const BottomNav = () => {
 
   return (
     <>
-      <nav className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-lg border-t border-border/50 z-50 shadow-lg">
-        <div className="relative flex justify-around items-center h-16 max-w-lg mx-auto px-2">
-          {navItems.slice(0, 2).map(({ to, icon: Icon, label }) => {
-            const isActive = location.pathname === to;
-            
-            return (
-              <NavLink
-                key={to}
-                to={to}
-                className="relative flex flex-col items-center gap-1 py-2 px-6 rounded-2xl transition-all duration-300 text-muted-foreground hover:text-foreground group"
-              >
-                {isActive && (
-                  <div className="absolute inset-0 bg-primary/10 rounded-2xl scale-100 transition-transform duration-300" />
-                )}
-                
-                <div className={`relative transition-all duration-300 ${
-                  isActive ? "scale-110 -translate-y-0.5" : "group-hover:scale-105"
-                }`}>
-                  <Icon 
-                    className={`h-6 w-6 transition-all duration-300 ${
-                      isActive ? "text-primary stroke-[2.5]" : ""
-                    }`}
-                  />
+      <nav className="fixed bottom-0 left-0 right-0 z-50">
+        <div className="relative max-w-lg mx-auto px-4">
+          {/* Nav bar with notch */}
+          <div className="relative bg-card/95 backdrop-blur-lg border-t border-border/50 shadow-lg rounded-t-3xl">
+            <div className="flex justify-between items-center h-16 px-2">
+              {/* Left nav items */}
+              <div className="flex gap-2 flex-1 justify-start">
+                {navItems.slice(0, 1).map(({ to, icon: Icon, label }) => {
+                  const isActive = location.pathname === to;
                   
-                  {isActive && (
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse" />
-                  )}
-                </div>
+                  return (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      className="relative flex flex-col items-center gap-1 py-2 px-6 rounded-2xl transition-all duration-300 text-muted-foreground hover:text-foreground group"
+                    >
+                      {isActive && (
+                        <div className="absolute inset-0 bg-primary/10 rounded-2xl scale-100 transition-transform duration-300" />
+                      )}
+                      
+                      <div className={`relative transition-all duration-300 ${
+                        isActive ? "scale-110 -translate-y-0.5" : "group-hover:scale-105"
+                      }`}>
+                        <Icon 
+                          className={`h-6 w-6 transition-all duration-300 ${
+                            isActive ? "text-primary stroke-[2.5]" : ""
+                          }`}
+                        />
+                        
+                        {isActive && (
+                          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse" />
+                        )}
+                      </div>
 
-                <span className={`relative text-xs font-medium transition-all duration-300 ${
-                  isActive ? "text-primary font-semibold" : "text-muted-foreground"
-                }`}>
-                  {label}
-                </span>
-              </NavLink>
-            );
-          })}
+                      <span className={`relative text-xs font-medium transition-all duration-300 ${
+                        isActive ? "text-primary font-semibold" : "text-muted-foreground"
+                      }`}>
+                        {label}
+                      </span>
+                    </NavLink>
+                  );
+                })}
+              </div>
 
-          {/* Floating Action Button */}
+              {/* Center spacer for FAB */}
+              <div className="w-20" />
+
+              {/* Right nav items */}
+              <div className="flex gap-2 flex-1 justify-end">
+                {navItems.slice(1).map(({ to, icon: Icon, label }) => {
+                  const isActive = location.pathname === to;
+                  
+                  return (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      className="relative flex flex-col items-center gap-1 py-2 px-6 rounded-2xl transition-all duration-300 text-muted-foreground hover:text-foreground group"
+                    >
+                      {isActive && (
+                        <div className="absolute inset-0 bg-primary/10 rounded-2xl scale-100 transition-transform duration-300" />
+                      )}
+                      
+                      <div className={`relative transition-all duration-300 ${
+                        isActive ? "scale-110 -translate-y-0.5" : "group-hover:scale-105"
+                      }`}>
+                        <Icon 
+                          className={`h-6 w-6 transition-all duration-300 ${
+                            isActive ? "text-primary stroke-[2.5]" : ""
+                          }`}
+                        />
+                        
+                        {isActive && (
+                          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse" />
+                        )}
+                      </div>
+
+                      <span className={`relative text-xs font-medium transition-all duration-300 ${
+                        isActive ? "text-primary font-semibold" : "text-muted-foreground"
+                      }`}>
+                        {label}
+                      </span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Notch for FAB */}
+            <div className="absolute left-1/2 -translate-x-1/2 -top-8 w-20 h-8 bg-card/95 backdrop-blur-lg rounded-t-full" />
+            <div className="absolute left-1/2 -translate-x-1/2 -top-8 w-24 h-8">
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-card/95 backdrop-blur-lg" />
+            </div>
+          </div>
+
+          {/* Floating Action Button - integrated with notch */}
           <button
             onClick={handleFabClick}
-            className="absolute left-1/2 -translate-x-1/2 -top-6 h-14 w-14 rounded-full bg-gradient-to-br from-primary to-primary/80 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center group"
+            className="absolute left-1/2 -translate-x-1/2 -top-7 h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary/80 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center group border-4 border-card/95"
           >
             <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
-            <Plus className="h-7 w-7 text-primary-foreground relative z-10 transition-transform duration-300 group-hover:rotate-90" />
+            <Plus className="h-8 w-8 text-primary-foreground relative z-10 transition-transform duration-300 group-hover:rotate-90" />
           </button>
-
-          {navItems.slice(2).map(({ to, icon: Icon, label }) => {
-            const isActive = location.pathname === to;
-            
-            return (
-              <NavLink
-                key={to}
-                to={to}
-                className="relative flex flex-col items-center gap-1 py-2 px-6 rounded-2xl transition-all duration-300 text-muted-foreground hover:text-foreground group"
-              >
-                {isActive && (
-                  <div className="absolute inset-0 bg-primary/10 rounded-2xl scale-100 transition-transform duration-300" />
-                )}
-                
-                <div className={`relative transition-all duration-300 ${
-                  isActive ? "scale-110 -translate-y-0.5" : "group-hover:scale-105"
-                }`}>
-                  <Icon 
-                    className={`h-6 w-6 transition-all duration-300 ${
-                      isActive ? "text-primary stroke-[2.5]" : ""
-                    }`}
-                  />
-                  
-                  {isActive && (
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse" />
-                  )}
-                </div>
-
-                <span className={`relative text-xs font-medium transition-all duration-300 ${
-                  isActive ? "text-primary font-semibold" : "text-muted-foreground"
-                }`}>
-                  {label}
-                </span>
-              </NavLink>
-            );
-          })}
         </div>
       </nav>
 
