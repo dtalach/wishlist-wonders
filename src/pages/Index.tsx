@@ -134,28 +134,37 @@ const Index = () => {
   const filteredProducts = products.filter(product => product.title.toLowerCase().includes(searchQuery.toLowerCase()));
   return <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
-        <div className="relative px-4 pt-6 pb-8">
+        {/* iOS-style Header with Gradient */}
+        <div className="relative px-4 pt-8 pb-6 bg-gradient-to-b from-primary/5 via-background/50 to-background">
+          {/* Decorative gradient orbs */}
+          <div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute top-10 right-1/4 w-48 h-48 bg-primary/5 rounded-full blur-2xl animate-pulse [animation-delay:1s]" />
+          
           {/* Profile Avatar - Top Right */}
-          <div className="absolute top-6 right-4 z-10">
+          <div className="absolute top-8 right-4 z-20">
             <ProfileAvatar />
           </div>
           
-          {/* Header with Logo and Brand */}
-          <div className="flex flex-col items-center text-center space-y-4 mt-8">
+          {/* Header Content */}
+          <div className="relative z-10 flex flex-col items-center text-center space-y-6 mt-4">
+            {/* Logo with enhanced effects */}
             <div className="relative">
-              <div className="absolute inset-0 blur-2xl bg-primary/20 animate-pulse" />
-              <img 
-                src={melikeeLogo} 
-                alt="MeLikee logo" 
-                className="h-20 w-20 relative z-10 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]"
-              />
+              <div className="absolute inset-0 blur-2xl bg-primary/30 animate-pulse" />
+              <div className="relative bg-card/80 backdrop-blur-xl p-4 rounded-3xl shadow-lg border border-border/50">
+                <img 
+                  src={melikeeLogo} 
+                  alt="MeLikee logo" 
+                  className="h-16 w-16 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]"
+                />
+              </div>
             </div>
             
+            {/* Brand text */}
             <div className="space-y-2 animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
-              <h1 className="text-4xl font-bold text-foreground tracking-tight">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent tracking-tight">
                 MeLikee
               </h1>
-              <p className="text-base text-muted-foreground max-w-xs">
+              <p className="text-sm text-muted-foreground max-w-xs font-medium">
                 Discover and save your perfect gifts
               </p>
             </div>
