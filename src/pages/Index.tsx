@@ -134,29 +134,31 @@ const Index = () => {
   const filteredProducts = products.filter(product => product.title.toLowerCase().includes(searchQuery.toLowerCase()));
   return <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
-        <div className="relative h-48 overflow-hidden">
-          <img src={heroWishlist} alt="Wishlist and gifts" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-          
+        <div className="relative px-4 pt-6 pb-8">
           {/* Profile Avatar - Top Right */}
-          <div className="absolute top-4 right-4 z-10">
+          <div className="absolute top-6 right-4 z-10">
             <ProfileAvatar />
           </div>
           
-          <div className="absolute bottom-4 left-4 right-4">
-            <div className="flex items-center gap-3 mb-1">
+          {/* Header with Logo and Brand */}
+          <div className="flex flex-col items-center text-center space-y-4 mt-8">
+            <div className="relative">
+              <div className="absolute inset-0 blur-2xl bg-primary/20 animate-pulse" />
               <img 
                 src={melikeeLogo} 
                 alt="MeLikee logo" 
-                className="h-10 w-10 animate-fade-in"
+                className="h-20 w-20 relative z-10 animate-fade-in"
               />
-              <h1 className="text-3xl font-bold text-foreground">
+            </div>
+            
+            <div className="space-y-2">
+              <h1 className="text-4xl font-bold text-foreground tracking-tight">
                 MeLikee
               </h1>
+              <p className="text-base text-muted-foreground max-w-xs">
+                Discover and save your perfect gifts
+              </p>
             </div>
-            <p className="text-sm text-muted-foreground">
-              Discover and save your perfect gifts
-            </p>
           </div>
         </div>
 
