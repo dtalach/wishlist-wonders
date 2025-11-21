@@ -151,11 +151,7 @@ const Index = () => {
         <div className="relative px-4 pt-6 pb-4 overflow-hidden">
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
-            <img 
-              src={heroGifts} 
-              alt="Header background" 
-              className="w-full h-full object-cover"
-            />
+            <img src={heroGifts} alt="Header background" className="w-full h-full object-cover" />
             {/* Glassmorphic overlay */}
             <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background backdrop-blur-sm" />
           </div>
@@ -181,7 +177,7 @@ const Index = () => {
             
             {/* Brand text */}
             <div className="space-y-0.5 animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent tracking-tight">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text tracking-tight bg-slate-950 text-slate-950">
                 MeLikee
               </h1>
               <p className="text-xs text-muted-foreground font-medium">
