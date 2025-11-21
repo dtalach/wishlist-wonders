@@ -34,28 +34,28 @@ export const SearchBar = ({
         <Button
           variant="outline"
           size="sm"
-          className="flex-1 gap-2"
+          className="flex-1 gap-2 transition-all duration-200 active:scale-95 hover:scale-105"
           onClick={onCameraClick}
         >
-          <Camera className="h-4 w-4" />
+          <Camera className="h-4 w-4 transition-transform duration-200 active:rotate-12" />
           <span>Camera</span>
         </Button>
         <Button
           variant="outline"
           size="sm"
-          className="flex-1 gap-2"
+          className="flex-1 gap-2 transition-all duration-200 active:scale-95 hover:scale-105"
           onClick={onBarcodeClick}
         >
-          <ScanBarcode className="h-4 w-4" />
+          <ScanBarcode className="h-4 w-4 transition-transform duration-200 active:rotate-12" />
           <span>Barcode</span>
         </Button>
         <Button
           variant="outline"
           size="sm"
-          className="flex-1 gap-2"
+          className="flex-1 gap-2 transition-all duration-200 active:scale-95 hover:scale-105"
           onClick={onVoiceClick}
         >
-          <Mic className="h-4 w-4" />
+          <Mic className="h-4 w-4 transition-transform duration-200 active:scale-110" />
           <span>Voice</span>
         </Button>
       </div>
