@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
+import melikeeLogo from "@/assets/melikee-logo.png";
 
 const Profile = () => {
   const { toast } = useToast();
@@ -51,19 +52,49 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
-        <header className="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border z-10 p-4">
-          <div className="flex items-center gap-3">
+        {/* iOS-style Header with Gradient */}
+        <div className="relative px-4 pt-6 pb-4 bg-gradient-to-b from-primary/5 via-background/50 to-background">
+          {/* Decorative gradient orbs */}
+          <div className="absolute top-0 left-1/4 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute top-5 right-1/4 w-32 h-32 bg-primary/5 rounded-full blur-2xl animate-pulse [animation-delay:1s]" />
+          
+          {/* Back Button - Top Left */}
+          <div className="absolute top-6 left-4 z-20">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => navigate(-1)}
-              className="h-9 w-9"
+              className="h-10 w-10 rounded-full bg-card/80 backdrop-blur-xl hover:bg-card/90 border border-border/50"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
-            <h1 className="text-2xl font-bold">Profile</h1>
           </div>
-        </header>
+          
+          {/* Header Content */}
+          <div className="relative z-10 flex flex-col items-center text-center space-y-3 mt-2">
+            {/* Logo with enhanced effects */}
+            <div className="relative">
+              <div className="absolute inset-0 blur-xl bg-primary/20 animate-pulse" />
+              <div className="relative bg-card/80 backdrop-blur-xl p-2.5 rounded-2xl shadow-lg border border-border/50">
+                <img 
+                  src={melikeeLogo} 
+                  alt="MeLikee logo" 
+                  className="h-12 w-12 animate-fade-in"
+                />
+              </div>
+            </div>
+            
+            {/* Brand text */}
+            <div className="space-y-1 animate-fade-in">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent tracking-tight">
+                Profile
+              </h1>
+              <p className="text-xs text-muted-foreground font-medium">
+                Personalize your wishlist
+              </p>
+            </div>
+          </div>
+        </div>
 
         <div className="p-4 space-y-6">
           <Card>
