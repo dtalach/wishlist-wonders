@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { SearchBar } from "@/components/SearchBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
@@ -26,9 +27,19 @@ const Index = () => {
   const {
     toast
   } = useToast();
+  const location = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showVoiceModal, setShowVoiceModal] = useState(false);
+
+  // Handle search query from navigation state (from FAB voice search)
+  useEffect(() => {
+    if (location.state?.searchQuery) {
+      setSearchQuery(location.state.searchQuery);
+      // Clear the state to avoid re-triggering
+      window.history.replaceState({}, document.title);
+    }
+  }, [location.state]);
   const [products, setProducts] = useState<Product[]>([{
     id: "1",
     image: product1,
