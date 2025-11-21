@@ -89,7 +89,7 @@ export const BottomNav = () => {
       <nav className="fixed bottom-0 left-0 right-0 z-50">
         <div className="relative max-w-lg mx-auto px-4">
           {/* Nav bar with notch */}
-          <div className="relative bg-card/95 backdrop-blur-lg border-t border-border/50 shadow-lg rounded-t-3xl">
+          <div className="relative bg-background/40 backdrop-blur-xl border-t border-border/20 shadow-2xl rounded-t-3xl">
             <div className="flex justify-around items-center h-16 px-2">
               {navItems.map(({ to, icon: Icon, label }) => {
                 const isActive = location.pathname === to;
@@ -129,16 +129,16 @@ export const BottomNav = () => {
             </div>
 
             {/* Notch for FAB */}
-            <div className="absolute left-1/2 -translate-x-1/2 -top-8 w-20 h-8 bg-card/95 backdrop-blur-lg rounded-t-full" />
+            <div className="absolute left-1/2 -translate-x-1/2 -top-8 w-20 h-8 bg-background/40 backdrop-blur-xl rounded-t-full" />
             <div className="absolute left-1/2 -translate-x-1/2 -top-8 w-24 h-8">
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-card/95 backdrop-blur-lg" />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/40 backdrop-blur-xl" />
             </div>
           </div>
 
           {/* Floating Action Button - integrated with notch */}
           <button
             onClick={handleFabClick}
-            className="absolute left-1/2 -translate-x-1/2 -top-7 h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary/80 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center group border-4 border-card/95"
+            className="absolute left-1/2 -translate-x-1/2 -top-7 h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary/80 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center group border-4 border-background/40"
           >
             <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
             <Plus className="h-8 w-8 text-primary-foreground relative z-10 transition-transform duration-300 group-hover:rotate-90" />
