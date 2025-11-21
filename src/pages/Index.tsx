@@ -106,6 +106,12 @@ const Index = () => {
       description: "Scan a barcode to find products"
     });
   };
+  const handleVoiceClick = () => {
+    toast({
+      title: "Voice dictation",
+      description: "Speak to search for gifts"
+    });
+  };
   const filteredProducts = products.filter(product => product.title.toLowerCase().includes(searchQuery.toLowerCase()));
   return <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
@@ -129,7 +135,7 @@ const Index = () => {
         </div>
 
         <div className="p-4 space-y-6">
-          <SearchBar value={searchQuery} onChange={setSearchQuery} onCameraClick={handleCameraClick} onBarcodeClick={handleBarcodeClick} />
+          <SearchBar value={searchQuery} onChange={setSearchQuery} onCameraClick={handleCameraClick} onBarcodeClick={handleBarcodeClick} onVoiceClick={handleVoiceClick} />
 
           <div>
             <h2 className="text-lg font-semibold mb-3">

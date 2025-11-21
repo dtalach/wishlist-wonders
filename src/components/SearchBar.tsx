@@ -1,4 +1,4 @@
-import { Camera, Search, ScanBarcode } from "lucide-react";
+import { Camera, Mic, Search, ScanBarcode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -7,6 +7,7 @@ interface SearchBarProps {
   onChange: (value: string) => void;
   onCameraClick?: () => void;
   onBarcodeClick?: () => void;
+  onVoiceClick?: () => void;
 }
 
 export const SearchBar = ({
@@ -14,6 +15,7 @@ export const SearchBar = ({
   onChange,
   onCameraClick,
   onBarcodeClick,
+  onVoiceClick,
 }: SearchBarProps) => {
   return (
     <div className="w-full space-y-3">
@@ -46,6 +48,15 @@ export const SearchBar = ({
         >
           <ScanBarcode className="h-4 w-4" />
           <span>Barcode</span>
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          className="flex-1 gap-2"
+          onClick={onVoiceClick}
+        >
+          <Mic className="h-4 w-4" />
+          <span>Voice</span>
         </Button>
       </div>
     </div>
