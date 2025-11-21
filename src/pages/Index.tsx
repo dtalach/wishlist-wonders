@@ -4,7 +4,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { useToast } from "@/hooks/use-toast";
-import heroGifts from "@/assets/hero-gifts.jpg";
+import heroWishlist from "@/assets/hero-wishlist.jpg";
 import product1 from "@/assets/product-1.jpg";
 import product2 from "@/assets/product-2.jpg";
 import product3 from "@/assets/product-3.jpg";
@@ -131,8 +131,8 @@ const Index = () => {
       <div className="max-w-lg mx-auto">
         <div className="relative h-48 overflow-hidden">
           <img
-            src={heroGifts}
-            alt="Gift boxes"
+            src={heroWishlist}
+            alt="Wishlist and gifts"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
