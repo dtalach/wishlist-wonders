@@ -52,12 +52,11 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
-        {/* Vibrant iOS-style Header */}
-        <div className="relative px-4 pt-6 pb-6 bg-gradient-to-br from-purple-500 via-indigo-500 to-blue-500 overflow-hidden">
-          {/* Animated background shapes */}
-          <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute top-10 right-0 w-48 h-48 bg-white/10 rounded-full blur-2xl animate-pulse [animation-delay:1s]" />
-          <div className="absolute -bottom-10 left-1/2 w-56 h-56 bg-white/5 rounded-full blur-3xl animate-pulse [animation-delay:0.5s]" />
+        {/* iOS-style Header with Gradient */}
+        <div className="relative px-4 pt-6 pb-4 bg-gradient-to-b from-primary/5 via-background/50 to-background">
+          {/* Decorative gradient orbs */}
+          <div className="absolute top-0 left-1/4 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute top-5 right-1/4 w-32 h-32 bg-primary/5 rounded-full blur-2xl animate-pulse [animation-delay:1s]" />
           
           {/* Back Button - Top Left */}
           <div className="absolute top-6 left-4 z-20">
@@ -65,32 +64,32 @@ const Profile = () => {
               variant="ghost"
               size="icon"
               onClick={() => navigate(-1)}
-              className="h-10 w-10 rounded-full bg-white/20 backdrop-blur-xl hover:bg-white/30 border border-white/30 text-white"
+              className="h-10 w-10 rounded-full bg-card/80 backdrop-blur-xl hover:bg-card/90 border border-border/50"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </div>
           
           {/* Header Content */}
-          <div className="relative z-10 flex flex-col items-center text-center space-y-4 mt-2">
-            {/* Logo with glass morphism */}
+          <div className="relative z-10 flex flex-col items-center text-center space-y-3 mt-2">
+            {/* Logo with enhanced effects */}
             <div className="relative">
-              <div className="absolute inset-0 blur-xl bg-white/30 animate-pulse" />
-              <div className="relative bg-white/20 backdrop-blur-xl p-3 rounded-3xl shadow-2xl border border-white/30">
+              <div className="absolute inset-0 blur-xl bg-primary/20 animate-pulse" />
+              <div className="relative bg-card/80 backdrop-blur-xl p-2.5 rounded-2xl shadow-lg border border-border/50">
                 <img 
                   src={melikeeLogo} 
                   alt="MeLikee logo" 
-                  className="h-14 w-14 drop-shadow-lg animate-fade-in"
+                  className="h-12 w-12 animate-fade-in"
                 />
               </div>
             </div>
             
             {/* Brand text */}
-            <div className="space-y-2 animate-fade-in">
-              <h1 className="text-3xl font-bold text-white drop-shadow-lg tracking-tight">
+            <div className="space-y-1 animate-fade-in">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent tracking-tight">
                 Profile
               </h1>
-              <p className="text-sm text-white/90 font-medium drop-shadow-md">
+              <p className="text-xs text-muted-foreground font-medium">
                 Personalize your wishlist
               </p>
             </div>
