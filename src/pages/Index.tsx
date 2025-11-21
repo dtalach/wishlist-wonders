@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 import { SearchBar } from "@/components/SearchBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { VoiceRecordingModal } from "@/components/VoiceRecordingModal";
+import { PullToRefresh } from "@/components/PullToRefresh";
 import { useToast } from "@/hooks/use-toast";
 import heroWishlist from "@/assets/hero-wishlist.jpg";
 import melikeeLogo from "@/assets/melikee-logo.png";
@@ -131,8 +132,23 @@ const Index = () => {
       description: `Searching for "${text}"`
     });
   };
+  const handleRefresh = useCallback(async () => {
+    // Simulate a refresh delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Shuffle products to show refresh effect
+    setProducts(prev => [...prev].sort(() => Math.random() - 0.5));
+    
+    toast({
+      title: "Refreshed",
+      description: "Product listings have been updated"
+    });
+  }, [toast]);
+
   const filteredProducts = products.filter(product => product.title.toLowerCase().includes(searchQuery.toLowerCase()));
-  return <div className="min-h-screen bg-background pb-20">
+  
+  return <PullToRefresh onRefresh={handleRefresh}>
+    <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
         {/* iOS-style Header with Gradient */}
         <div className="relative px-4 pt-6 pb-4 bg-gradient-to-b from-primary/5 via-background/50 to-background">
@@ -199,6 +215,7 @@ const Index = () => {
         onOpenChange={setShowVoiceModal}
         onTranscript={handleVoiceTranscript}
       />
-    </div>;
+    </div>
+  </PullToRefresh>;
 };
 export default Index;
