@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SearchBar } from "@/components/SearchBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
+import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { useToast } from "@/hooks/use-toast";
 import heroGifts from "@/assets/hero-gifts.jpg";
 import product1 from "@/assets/product-1.jpg";
@@ -135,6 +136,12 @@ const Index = () => {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+          
+          {/* Profile Avatar - Top Right */}
+          <div className="absolute top-4 right-4 z-10">
+            <ProfileAvatar />
+          </div>
+          
           <div className="absolute bottom-4 left-4 right-4">
             <h1 className="text-3xl font-bold text-foreground mb-1">
               Wishly

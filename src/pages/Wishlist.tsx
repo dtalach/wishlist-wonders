@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Trash2, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductDetail } from "@/components/ProductDetail";
+import { ProfileAvatar } from "@/components/ProfileAvatar";
 import product1 from "@/assets/product-1.jpg";
 import product2 from "@/assets/product-2.jpg";
 
@@ -51,10 +52,15 @@ const Wishlist = () => {
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
         <header className="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border z-10 p-4">
-          <h1 className="text-2xl font-bold">My Wishlist</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            {wishlistItems.length} {wishlistItems.length === 1 ? "item" : "items"}
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold">My Wishlist</h1>
+              <p className="text-sm text-muted-foreground mt-1">
+                {wishlistItems.length} {wishlistItems.length === 1 ? "item" : "items"}
+              </p>
+            </div>
+            <ProfileAvatar />
+          </div>
         </header>
 
         <div className="p-4">

@@ -36,7 +36,6 @@ export const BottomNav = () => {
   const navItems = [
     { to: "/", icon: Home, label: "Discover" },
     { to: "/wishlist", icon: Heart, label: "Wishlist" },
-    { to: "/profile", icon: User, label: "Profile" },
   ];
 
   const quickActions = [
@@ -76,87 +75,42 @@ export const BottomNav = () => {
         <div className="relative max-w-lg mx-auto px-4">
           {/* Nav bar with notch */}
           <div className="relative bg-card/95 backdrop-blur-lg border-t border-border/50 shadow-lg rounded-t-3xl">
-            <div className="flex justify-between items-center h-16 px-2">
-              {/* Left nav items */}
-              <div className="flex gap-2 flex-1 justify-start">
-                {navItems.slice(0, 1).map(({ to, icon: Icon, label }) => {
-                  const isActive = location.pathname === to;
-                  
-                  return (
-                    <NavLink
-                      key={to}
-                      to={to}
-                      className="relative flex flex-col items-center gap-1 py-2 px-6 rounded-2xl transition-all duration-300 text-muted-foreground hover:text-foreground group"
-                    >
-                      {isActive && (
-                        <div className="absolute inset-0 bg-primary/10 rounded-2xl scale-100 transition-transform duration-300" />
-                      )}
+            <div className="flex justify-around items-center h-16 px-2">
+              {navItems.map(({ to, icon: Icon, label }) => {
+                const isActive = location.pathname === to;
+                
+                return (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    className="relative flex flex-col items-center gap-1 py-2 px-6 rounded-2xl transition-all duration-300 text-muted-foreground hover:text-foreground group flex-1"
+                  >
+                    {isActive && (
+                      <div className="absolute inset-0 bg-primary/10 rounded-2xl scale-100 transition-transform duration-300" />
+                    )}
+                    
+                    <div className={`relative transition-all duration-300 ${
+                      isActive ? "scale-110 -translate-y-0.5" : "group-hover:scale-105"
+                    }`}>
+                      <Icon 
+                        className={`h-6 w-6 transition-all duration-300 ${
+                          isActive ? "text-primary stroke-[2.5]" : ""
+                        }`}
+                      />
                       
-                      <div className={`relative transition-all duration-300 ${
-                        isActive ? "scale-110 -translate-y-0.5" : "group-hover:scale-105"
-                      }`}>
-                        <Icon 
-                          className={`h-6 w-6 transition-all duration-300 ${
-                            isActive ? "text-primary stroke-[2.5]" : ""
-                          }`}
-                        />
-                        
-                        {isActive && (
-                          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse" />
-                        )}
-                      </div>
-
-                      <span className={`relative text-xs font-medium transition-all duration-300 ${
-                        isActive ? "text-primary font-semibold" : "text-muted-foreground"
-                      }`}>
-                        {label}
-                      </span>
-                    </NavLink>
-                  );
-                })}
-              </div>
-
-              {/* Center spacer for FAB */}
-              <div className="w-20" />
-
-              {/* Right nav items */}
-              <div className="flex gap-2 flex-1 justify-end">
-                {navItems.slice(1).map(({ to, icon: Icon, label }) => {
-                  const isActive = location.pathname === to;
-                  
-                  return (
-                    <NavLink
-                      key={to}
-                      to={to}
-                      className="relative flex flex-col items-center gap-1 py-2 px-6 rounded-2xl transition-all duration-300 text-muted-foreground hover:text-foreground group"
-                    >
                       {isActive && (
-                        <div className="absolute inset-0 bg-primary/10 rounded-2xl scale-100 transition-transform duration-300" />
+                        <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse" />
                       )}
-                      
-                      <div className={`relative transition-all duration-300 ${
-                        isActive ? "scale-110 -translate-y-0.5" : "group-hover:scale-105"
-                      }`}>
-                        <Icon 
-                          className={`h-6 w-6 transition-all duration-300 ${
-                            isActive ? "text-primary stroke-[2.5]" : ""
-                          }`}
-                        />
-                        
-                        {isActive && (
-                          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse" />
-                        )}
-                      </div>
+                    </div>
 
-                      <span className={`relative text-xs font-medium transition-all duration-300 ${
-                        isActive ? "text-primary font-semibold" : "text-muted-foreground"
-                      }`}>
-                        {label}
-                      </span>
-                    </NavLink>
-                  );
-                })}
-              </div>
+                    <span className={`relative text-xs font-medium transition-all duration-300 ${
+                      isActive ? "text-primary font-semibold" : "text-muted-foreground"
+                    }`}>
+                      {label}
+                    </span>
+                  </NavLink>
+                );
+              })}
             </div>
 
             {/* Notch for FAB */}

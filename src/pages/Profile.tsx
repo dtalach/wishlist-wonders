@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Share2, Copy, Check } from "lucide-react";
+import { Share2, Copy, Check, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { useNavigate } from "react-router-dom";
 
 const Profile = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const [profile, setProfile] = useState({
     firstName: "",
@@ -50,7 +52,17 @@ const Profile = () => {
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
         <header className="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border z-10 p-4">
-          <h1 className="text-2xl font-bold">Profile</h1>
+          <div className="flex items-center gap-3">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => navigate(-1)}
+              className="h-9 w-9"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+            <h1 className="text-2xl font-bold">Profile</h1>
+          </div>
         </header>
 
         <div className="p-4 space-y-6">
