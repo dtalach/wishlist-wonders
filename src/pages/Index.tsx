@@ -170,7 +170,7 @@ const Index = () => {
           </div>
           
           {/* Header Content */}
-          <div className="relative z-10 flex flex-col items-center text-center space-y-3 mt-2">
+          <div className="relative z-10 flex flex-row items-center justify-center gap-3 mt-2">
             {/* Logo with enhanced effects */}
             <div className="relative">
               <div className="absolute inset-0 blur-xl bg-primary/20 animate-pulse" />
@@ -180,7 +180,7 @@ const Index = () => {
             </div>
             
             {/* Brand text */}
-            <div className="space-y-1 animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
+            <div className="space-y-0.5 animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
               <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent tracking-tight">
                 MeLikee
               </h1>
