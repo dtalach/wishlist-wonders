@@ -124,7 +124,6 @@ const Index = () => {
   const handleVoiceClick = () => {
     setShowVoiceModal(true);
   };
-
   const handleVoiceTranscript = (text: string) => {
     setSearchQuery(text);
     toast({
@@ -135,18 +134,15 @@ const Index = () => {
   const handleRefresh = useCallback(async () => {
     // Simulate a refresh delay
     await new Promise(resolve => setTimeout(resolve, 1000));
-    
+
     // Shuffle products to show refresh effect
     setProducts(prev => [...prev].sort(() => Math.random() - 0.5));
-    
     toast({
       title: "Refreshed",
       description: "Product listings have been updated"
     });
   }, [toast]);
-
   const filteredProducts = products.filter(product => product.title.toLowerCase().includes(searchQuery.toLowerCase()));
-  
   return <PullToRefresh onRefresh={handleRefresh}>
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
@@ -167,11 +163,7 @@ const Index = () => {
             <div className="relative">
               <div className="absolute inset-0 blur-xl bg-primary/20 animate-pulse" />
               <div className="relative bg-card/80 backdrop-blur-xl p-2.5 rounded-2xl shadow-lg border border-border/50">
-              <img 
-                src={melikeeLogo} 
-                alt="MeLikee logo" 
-                className="h-12 w-12 opacity-80 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]"
-              />
+              <img alt="MeLikee logo" className="h-12 w-12 opacity-80 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]" src="/lovable-uploads/02ad487d-dda2-4e63-ab63-51cdf7f1fb93.png" />
               </div>
             </div>
             
@@ -210,11 +202,7 @@ const Index = () => {
 
       <ProductDetail open={!!selectedProduct} onOpenChange={open => !open && setSelectedProduct(null)} product={selectedProduct} onToggleWishlist={handleToggleWishlist} />
       
-      <VoiceRecordingModal 
-        open={showVoiceModal} 
-        onOpenChange={setShowVoiceModal}
-        onTranscript={handleVoiceTranscript}
-      />
+      <VoiceRecordingModal open={showVoiceModal} onOpenChange={setShowVoiceModal} onTranscript={handleVoiceTranscript} />
     </div>
   </PullToRefresh>;
 };
