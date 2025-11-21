@@ -7,6 +7,7 @@ import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { VoiceRecordingModal } from "@/components/VoiceRecordingModal";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { useToast } from "@/hooks/use-toast";
+import heroGifts from "@/assets/hero-gifts.jpg";
 import heroWishlist from "@/assets/hero-wishlist.jpg";
 import melikeeLogo from "@/assets/melikee-logo.png";
 import product1 from "@/assets/product-1.jpg";
@@ -146,11 +147,22 @@ const Index = () => {
   return <PullToRefresh onRefresh={handleRefresh}>
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
-        {/* iOS-style Header with Gradient */}
-        <div className="relative px-4 pt-6 pb-4 bg-gradient-to-b from-primary/5 via-background/50 to-background">
+        {/* iOS-style Header with Background Image */}
+        <div className="relative px-4 pt-6 pb-4 overflow-hidden">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={heroGifts} 
+              alt="Header background" 
+              className="w-full h-full object-cover"
+            />
+            {/* Glassmorphic overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background backdrop-blur-sm" />
+          </div>
+          
           {/* Decorative gradient orbs */}
-          <div className="absolute top-0 left-1/4 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute top-5 right-1/4 w-32 h-32 bg-primary/5 rounded-full blur-2xl animate-pulse [animation-delay:1s]" />
+          <div className="absolute top-0 left-1/4 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-pulse z-[1]" />
+          <div className="absolute top-5 right-1/4 w-32 h-32 bg-primary/5 rounded-full blur-2xl animate-pulse [animation-delay:1s] z-[1]" />
           
           {/* Profile Avatar - Top Right */}
           <div className="absolute top-6 right-4 z-20">
