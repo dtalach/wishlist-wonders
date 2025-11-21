@@ -167,11 +167,11 @@ const Index = () => {
             <div className="relative">
               <div className="absolute inset-0 blur-xl bg-primary/20 animate-pulse" />
               <div className="relative bg-card/80 backdrop-blur-xl p-2.5 rounded-2xl shadow-lg border border-border/50">
-                <img 
-                  src={melikeeLogo} 
-                  alt="MeLikee logo" 
-                  className="h-12 w-12 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]"
-                />
+              <img 
+                src={melikeeLogo} 
+                alt="MeLikee logo" 
+                className="h-12 w-12 opacity-80 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]"
+              />
               </div>
             </div>
             
