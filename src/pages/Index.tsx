@@ -147,11 +147,11 @@ const Index = () => {
               <img 
                 src={melikeeLogo} 
                 alt="MeLikee logo" 
-                className="h-20 w-20 relative z-10 animate-fade-in"
+                className="h-20 w-20 relative z-10 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]"
               />
             </div>
             
-            <div className="space-y-2">
+            <div className="space-y-2 animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
               <h1 className="text-4xl font-bold text-foreground tracking-tight">
                 MeLikee
               </h1>
