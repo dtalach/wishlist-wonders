@@ -1,6 +1,6 @@
 import { Home, Heart, User, Plus, Camera, ScanBarcode, Mic, Search } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,13 +10,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { VoiceRecordingModal } from "@/components/VoiceRecordingModal";
 import { haptics } from "@/lib/haptics";
 import { useToast } from "@/hooks/use-toast";
 
 export const BottomNav = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { toast } = useToast();
   const [showQuickAdd, setShowQuickAdd] = useState(false);
+  const [showVoiceModal, setShowVoiceModal] = useState(false);
 
   const handleFabClick = () => {
     haptics.medium();
@@ -27,9 +30,21 @@ export const BottomNav = () => {
     haptics.light();
     setShowQuickAdd(false);
     
+    if (actionLabel === "Voice Search") {
+      setShowVoiceModal(true);
+    } else {
+      toast({
+        title: `${actionLabel} selected`,
+        description: "This feature will be available soon!",
+      });
+    }
+  };
+
+  const handleVoiceTranscript = (text: string) => {
+    navigate("/", { state: { searchQuery: text } });
     toast({
-      title: `${actionLabel} selected`,
-      description: "This feature will be available soon!",
+      title: "Voice search",
+      description: `Searching for "${text}"`
     });
   };
 
@@ -161,6 +176,13 @@ export const BottomNav = () => {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Voice Recording Modal */}
+      <VoiceRecordingModal 
+        open={showVoiceModal} 
+        onOpenChange={setShowVoiceModal}
+        onTranscript={handleVoiceTranscript}
+      />
     </>
   );
 };
