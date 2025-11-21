@@ -170,24 +170,22 @@ const Index = () => {
           </div>
           
           {/* Header Content */}
-          <div className="relative z-10 flex flex-row items-center justify-center gap-3 mt-2">
-            {/* Logo with enhanced effects */}
+          <div className="relative z-10 flex flex-col items-center justify-center gap-3 mt-2">
+            {/* Logo with brand name */}
             <div className="relative">
               <div className="absolute inset-0 blur-xl bg-primary/20 animate-pulse" />
-              <div className="relative bg-card/80 backdrop-blur-xl p-2.5 rounded-2xl shadow-lg border border-border/50">
-              <img alt="MeLikee logo" className="h-12 w-12 opacity-80 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]" src="/lovable-uploads/02ad487d-dda2-4e63-ab63-51cdf7f1fb93.png" />
+              <div className="relative bg-card/80 backdrop-blur-xl px-4 py-2.5 rounded-2xl shadow-lg border border-border/50 flex items-center gap-3">
+                <img alt="MeLikee logo" className="h-12 w-12 opacity-80 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]" src="/lovable-uploads/02ad487d-dda2-4e63-ab63-51cdf7f1fb93.png" />
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent tracking-tight animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
+                  MeLikee
+                </h1>
               </div>
             </div>
             
-            {/* Brand text */}
-            <div className="space-y-0.5 animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent tracking-tight">
-                MeLikee
-              </h1>
-              <p className="text-xs text-muted-foreground font-medium">
-                Discover and save your perfect gifts
-              </p>
-            </div>
+            {/* Tagline */}
+            <p className="text-xs text-muted-foreground font-medium animate-fade-in [animation-delay:0.5s] opacity-0 [animation-fill-mode:forwards]">
+              Discover and save your perfect gifts
+            </p>
           </div>
         </div>
 
