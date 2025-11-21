@@ -3,6 +3,7 @@ import { SearchBar } from "@/components/SearchBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
+import { VoiceRecordingModal } from "@/components/VoiceRecordingModal";
 import { useToast } from "@/hooks/use-toast";
 import heroWishlist from "@/assets/hero-wishlist.jpg";
 import product1 from "@/assets/product-1.jpg";
@@ -26,6 +27,7 @@ const Index = () => {
   } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [showVoiceModal, setShowVoiceModal] = useState(false);
   const [products, setProducts] = useState<Product[]>([{
     id: "1",
     image: product1,
@@ -107,9 +109,14 @@ const Index = () => {
     });
   };
   const handleVoiceClick = () => {
+    setShowVoiceModal(true);
+  };
+
+  const handleVoiceTranscript = (text: string) => {
+    setSearchQuery(text);
     toast({
-      title: "Voice dictation",
-      description: "Speak to search for gifts"
+      title: "Voice search",
+      description: `Searching for "${text}"`
     });
   };
   const filteredProducts = products.filter(product => product.title.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -156,6 +163,12 @@ const Index = () => {
       </div>
 
       <ProductDetail open={!!selectedProduct} onOpenChange={open => !open && setSelectedProduct(null)} product={selectedProduct} onToggleWishlist={handleToggleWishlist} />
+      
+      <VoiceRecordingModal 
+        open={showVoiceModal} 
+        onOpenChange={setShowVoiceModal}
+        onTranscript={handleVoiceTranscript}
+      />
     </div>;
 };
 export default Index;
