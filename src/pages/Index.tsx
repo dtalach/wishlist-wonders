@@ -147,42 +147,38 @@ const Index = () => {
   return <PullToRefresh onRefresh={handleRefresh}>
     <div className="min-h-screen bg-background pb-20">
       <div className="max-w-lg mx-auto">
-        {/* iOS-style Header with Background Image */}
-        <div className="relative px-4 pt-6 pb-4 overflow-hidden">
-          {/* Background Image */}
-          <div className="absolute inset-0 z-0">
-            <img src={heroGifts} alt="Header background" className="w-full h-full object-cover" />
-            {/* Glassmorphic overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background backdrop-blur-sm" />
-          </div>
-          
-          {/* Decorative gradient orbs */}
-          <div className="absolute top-0 left-1/4 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-pulse z-[1]" />
-          <div className="absolute top-5 right-1/4 w-32 h-32 bg-primary/5 rounded-full blur-2xl animate-pulse [animation-delay:1s] z-[1]" />
-          
-          {/* Profile Avatar - Top Right */}
-          <div className="absolute top-6 right-4 z-20">
-            <ProfileAvatar />
-          </div>
-          
-          {/* Header Content */}
-          <div className="relative z-10 flex flex-row items-center justify-center gap-3 mt-2">
-            {/* Logo with enhanced effects */}
-            <div className="relative">
-              <div className="absolute inset-0 blur-xl bg-primary/20 animate-pulse" />
-              <div className="relative bg-card/80 backdrop-blur-xl p-2.5 rounded-2xl shadow-lg border border-border/50">
-              <img alt="MeLikee logo" className="h-12 w-12 opacity-80 animate-[bounce_1s_ease-in-out,fade-in_0.6s_ease-out]" src="/lovable-uploads/02ad487d-dda2-4e63-ab63-51cdf7f1fb93.png" />
-              </div>
-            </div>
+        {/* Modern iOS Glassmorphic Header */}
+        <div className="sticky top-0 z-50 mx-4 mt-4 mb-6">
+          <div className="relative overflow-hidden rounded-3xl bg-background/60 backdrop-blur-2xl border border-border/30 shadow-xl">
+            {/* Subtle gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5" />
             
-            {/* Brand text */}
-            <div className="space-y-0.5 animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text tracking-tight bg-slate-950 text-slate-950">
-                MeLikee
-              </h1>
-              <p className="text-xs text-muted-foreground font-medium">
-                Discover and save your perfect gifts
-              </p>
+            {/* Header Content */}
+            <div className="relative px-6 py-4 flex items-center justify-between">
+              {/* Logo and Brand */}
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <div className="bg-background/80 backdrop-blur-sm p-2 rounded-xl border border-border/50 shadow-sm">
+                    <img 
+                      alt="MeLikee logo" 
+                      className="h-9 w-9" 
+                      src="/lovable-uploads/02ad487d-dda2-4e63-ab63-51cdf7f1fb93.png" 
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <h1 className="text-xl font-bold text-foreground tracking-tight">
+                    MeLikee
+                  </h1>
+                  <p className="text-xs text-muted-foreground">
+                    Your wishlist, simplified
+                  </p>
+                </div>
+              </div>
+              
+              {/* Profile Avatar */}
+              <ProfileAvatar />
             </div>
           </div>
         </div>
